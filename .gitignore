@@ -1,0 +1,6 @@
+target/
+.vercel/
+node_modules/
+.nuxt/
+.output/
+.env*
