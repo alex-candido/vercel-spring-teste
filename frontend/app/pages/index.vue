@@ -12,6 +12,11 @@ async function chamar() {
   const resposta = await $fetch<{ mensagem: string }>('/api/hello', { query: { nome: nome.value } })
   cliente.value = resposta.mensagem
 }
+
+const visitas = ref<{ visita: number; total: number }>()
+async function registrarVisita() {
+  visitas.value = await $fetch('/api/visitas', { method: 'POST' })
+}
 </script>
 
 <template>
@@ -23,5 +28,9 @@ async function chamar() {
       <button @click="chamar">Chamar a API no navegador</button>
     </p>
     <p v-if="cliente">Resposta no navegador: <strong>{{ cliente }}</strong></p>
+    <p>
+      <button @click="registrarVisita">Registrar visita no banco (Neon)</button>
+      <span v-if="visitas"> visita nº {{ visitas.visita }}, total {{ visitas.total }}</span>
+    </p>
   </main>
 </template>
